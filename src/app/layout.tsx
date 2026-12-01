@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+// Pretendard: 한글용 둥근 산세리프. 동적 서브셋이라 페이지에 쓰인 글자 조각만 내려받습니다.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
 
 export const metadata: Metadata = {
   title: "링크나무",
@@ -16,6 +11,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // 모바일 브라우저 상단 바 색을 배경과 맞춤
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fff7ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1714" },
+  ],
 };
 
 // 페이지가 그려지기 전에 테마를 적용해 화면 깜빡임을 막는 스크립트
@@ -41,7 +41,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${geistSans.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         {children}
       </body>
     </html>

@@ -3,5 +3,29 @@
 @tailwind utilities;
 
 body {
-  @apply bg-zinc-50 text-zinc-900 transition-colors dark:bg-zinc-900 dark:text-zinc-100;
+  @apply min-h-screen text-stone-800 dark:text-stone-100;
+  word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않도록 */
+}
+
+/*
+ * 배경: 크림색 → 연한 살구색 그라데이션 + 은은한 빛 번짐.
+ * 고정된 가상 요소로 깔아 두어 스크롤해도(iOS 포함) 배경이 따라 움직이지 않습니다.
+ * 빛 번짐은 글래스 카드의 블러가 비칠 거리를 만들어 줍니다.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 15% 10%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(55% 40% at 90% 75%, rgba(255, 186, 150, 0.45), transparent 70%),
+    linear-gradient(165deg, #fff9f1 0%, #fdeee0 50%, #fbdcc8 100%);
+}
+
+.dark body::before {
+  background:
+    radial-gradient(60% 45% at 15% 10%, rgba(255, 196, 150, 0.1), transparent 70%),
+    radial-gradient(55% 40% at 90% 75%, rgba(230, 130, 90, 0.14), transparent 70%),
+    linear-gradient(165deg, #1c1714 0%, #241a15 50%, #2e1f18 100%);
 }

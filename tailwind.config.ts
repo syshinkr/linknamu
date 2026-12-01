@@ -10,7 +10,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          "var(--font-geist-sans)",
+          "Pretendard Variable",
+          "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
           "Apple SD Gothic Neo",
           "Malgun Gothic",
           "sans-serif",

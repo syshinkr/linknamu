@@ -13,9 +13,9 @@ export type Profile = {
 
 // 보여 주기용 더미 프로필입니다. 여기 값을 수정하면 페이지에 반영됩니다.
 export const profile: Profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
-  image: "/profile.svg",
+  name: "김개발",
+  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요.",
+  image: "https://placehold.co/144x144/orange/white",
 };
 
 // 보여 주기용 더미 링크입니다. 실제 주소로 바꿔 주세요.
