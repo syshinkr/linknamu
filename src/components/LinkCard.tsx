@@ -2,7 +2,7 @@ import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
-  count?: number;
+  count: number;
   onClick: () => void;
 };
 
@@ -24,14 +24,12 @@ export default function LinkCard({ link, count, onClick }: Props) {
         )}
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {count !== undefined && (
-          <span
-            className="rounded-full bg-white/60 px-2.5 py-1 text-xs tabular-nums text-stone-500 dark:bg-white/10 dark:text-stone-300"
-            aria-label={`클릭 ${count}회`}
-          >
-            {count.toLocaleString()} 클릭
-          </span>
-        )}
+        <span
+          className="text-xs tabular-nums text-stone-400 dark:text-stone-500"
+          aria-label={`클릭 ${count.toLocaleString()}회`}
+        >
+          {count.toLocaleString()}회
+        </span>
         {/* 외부 링크 화살표: 호버 시 살짝만 움직임 */}
         <svg
           aria-hidden="true"
